@@ -52,7 +52,7 @@ resource "google_compute_firewall" "allow-gke" {
 # GKE cluster
 resource "google_container_cluster" "primary" {
   name     = "my-gke-cluster"
-  location = "var.region"
+  location = var.region
   network    = google_compute_network.vpc_1.id  # Fixed: vpc_1 not custom_network
   subnetwork = google_compute_subnetwork.subnet_1.id  # Fixed: subnetwork not subnet, subnet_1 not custom_subnetwork
   deletion_protection = false
@@ -62,7 +62,7 @@ resource "google_container_cluster" "primary" {
 
 resource "google_container_node_pool" "primary_preemptible_nodes" {
   name       = "my-node-pool"
-  location   = "var.region"
+  location   = var.region
   cluster    = google_container_cluster.primary.name
   node_count = 1
 
